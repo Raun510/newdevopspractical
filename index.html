@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rounak's DevOps Portfolio</title>
+    <!-- Use Tailwind CSS for modern, responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom CSS for a slightly darker blue background and text styling */
+        body {
+            background-color: #1a4f80; /* A dark blue background color */
+            color: #e2e8f0; /* Light gray text for readability */
+            font-family: 'Inter', sans-serif;
+        }
+        /* Add a custom shadow for cards */
+        .card-shadow {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="p-8">
+
+    <!-- Header Section -->
+    <header class="text-center mb-12">
+        <h1 class="text-5xl md:text-6xl font-extrabold text-white mb-2">Rounak's DevOps Portfolio</h1>
+        <p class="text-xl md:text-2xl font-light text-blue-200">Showcasing projects in Git, Jenkins, and Kubernetes</p>
+    </header>
+
+    <!-- Main Projects Section -->
+    <main class="max-w-6xl mx-auto space-y-12">
+        <!-- Git Project Card -->
+        <section class="bg-blue-800 bg-opacity-30 rounded-3xl p-8 md:p-12 card-shadow transform transition-transform duration-300 hover:scale-[1.02]">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Project 1: Advanced Git Workflow</h2>
+            <p class="text-base md:text-lg mb-6">
+                Developed and implemented a robust Git branching strategy (GitFlow) for a large-scale application. The workflow included practices like feature branching, pull requests, and code reviews to ensure code quality and stability. This project focused on mastering version control, collaborative development, and conflict resolution in a team environment.
+            </p>
+            <div class="flex items-center">
+                <span class="text-2xl mr-2">🔗</span>
+                <a href="#" class="text-blue-200 hover:underline transition-colors duration-200">View on GitHub</a>
+            </div>
+        </section>
+
+        <!-- Jenkins Project Card -->
+        <section class="bg-blue-800 bg-opacity-30 rounded-3xl p-8 md:p-12 card-shadow transform transition-transform duration-300 hover:scale-[1.02]">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Project 2: CI/CD Pipeline with Jenkins</h2>
+            <p class="text-base md:text-lg mb-6">
+                Engineered an automated Continuous Integration/Continuous Deployment (CI/CD) pipeline using Jenkins. The pipeline automates the build, test, and deployment process for a containerized application, significantly reducing manual effort and deployment time. Key features include Jenkinsfile for pipeline as code, integration with Git hooks, and automated notifications.
+            </p>
+            <div class="flex items-center">
+                <span class="text-2xl mr-2">🔗</span>
+                <a href="#" class="text-blue-200 hover:underline transition-colors duration-200">View Project Details</a>
+            </div>
+        </section>
+
+        <!-- Kubernetes (K8s) Project Card -->
+        <section class="bg-blue-800 bg-opacity-30 rounded-3xl p-8 md:p-12 card-shadow transform transition-transform duration-300 hover:scale-[1.02]">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Project 3: Application Deployment on K8s</h2>
+            <p class="text-base md:text-lg mb-6">
+                Deployed and managed a microservices-based application on a Kubernetes (K8s) cluster. This project involved creating and configuring various Kubernetes objects like Deployments, Services, and Ingress to ensure high availability, scalability, and load balancing. The setup also included monitoring using tools like Prometheus and Grafana.
+            </p>
+            <div class="flex items-center">
+                <span class="text-2xl mr-2">🔗</span>
+                <a href="#" class="text-blue-200 hover:underline transition-colors duration-200">View Project Repository</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="text-center mt-12 text-blue-300 text-sm">
+        <p>&copy; 2024 Rounak. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
