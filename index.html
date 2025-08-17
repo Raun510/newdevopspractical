@@ -3,73 +3,229 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rounak's DevOps Portfolio</title>
-    <!-- Use Tailwind CSS for modern, responsive styling -->
+    <title>Admin Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        /* Custom CSS for a slightly darker blue background and text styling */
         body {
-            background-color: #1a4f80; /* A dark blue background color */
-            color: #e2e8f0; /* Light gray text for readability */
             font-family: 'Inter', sans-serif;
+            background-color: #f4f7f9;
         }
-        /* Add a custom shadow for cards */
-        .card-shadow {
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        .sidebar {
+            transition: all 0.3s ease-in-out;
+            transform: translateX(-100%);
+        }
+        .sidebar.open {
+            transform: translateX(0);
+        }
+        @media (min-width: 768px) {
+            .sidebar {
+                transform: translateX(0);
+            }
         }
     </style>
 </head>
-<body class="p-8">
+<body class="flex bg-gray-100 min-h-screen">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar fixed inset-y-0 left-0 z-50 flex flex-col w-64 bg-white border-r border-gray-200 shadow-lg md:relative md:translate-x-0">
+        <div class="flex items-center justify-center h-16 border-b border-gray-200 bg-white">
+            <span class="text-xl font-bold text-gray-800">Admin Panel</span>
+            <!-- Close button for mobile -->
+            <button id="close-sidebar" class="md:hidden absolute top-4 right-4 text-gray-600 hover:text-gray-800">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+        <nav class="flex-1 px-4 py-6 space-y-2">
+            <a href="#" class="flex items-center p-3 text-sm font-medium text-white bg-indigo-600 rounded-lg shadow-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors duration-200">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m0 0l-7 7m7-7v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                </svg>
+                Dashboard
+            </a>
+            <a href="#" class="flex items-center p-3 text-sm font-medium text-gray-600 rounded-lg hover:bg-gray-100 hover:text-gray-800 transition-colors duration-200">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 14h1m-1-4h1" />
+                </svg>
+                Users
+            </a>
+            <a href="#" class="flex items-center p-3 text-sm font-medium text-gray-600 rounded-lg hover:bg-gray-100 hover:text-gray-800 transition-colors duration-200">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                Reports
+            </a>
+            <a href="#" class="flex items-center p-3 text-sm font-medium text-gray-600 rounded-lg hover:bg-gray-100 hover:text-gray-800 transition-colors duration-200">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                Settings
+            </a>
+        </nav>
+    </aside>
 
-    <!-- Header Section -->
-    <header class="text-center mb-12">
-        <h1 class="text-5xl md:text-6xl font-extrabold text-white mb-2">Roounak's DevOps Portfolio</h1>
-        <p class="text-xl md:text-2xl font-light text-blue-200">Showcasing projects in Git, Jenkins, and Kubernetes</p>
-    </header>
-
-    <!-- Main Projects Section -->
-    <main class="max-w-6xl mx-auto space-y-12">
-        <!-- Git Project Card -->
-        <section class="bg-blue-800 bg-opacity-30 rounded-3xl p-8 md:p-12 card-shadow transform transition-transform duration-300 hover:scale-[1.02]">
-            <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Project 1: Advanced Git Workflow</h2>
-            <p class="text-base md:text-lg mb-6">
-                Developed and implemented a robust Git branching strategy (GitFlow) for a large-scale application. The workflow included practices like feature branching, pull requests, and code reviews to ensure code quality and stability. This project focused on mastering version control, collaborative development, and conflict resolution in a team environment.
-            </p>
-            <div class="flex items-center">
-                <span class="text-2xl mr-2">🔗</span>
-                <a href="#" class="text-blue-200 hover:underline transition-colors duration-200">View on GitHub</a>
+    <!-- Main Content -->
+    <main class="flex-1 md:ml-64 flex flex-col">
+        <!-- Header -->
+        <header class="flex items-center justify-between h-16 px-6 bg-white border-b border-gray-200">
+            <button id="open-sidebar" class="md:hidden text-gray-600 hover:text-gray-800">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+            <div class="flex-1 flex justify-between items-center">
+                <h1 class="text-xl font-semibold text-gray-800 hidden md:block">Dashboard</h1>
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <input type="text" placeholder="Search..." class="w-full px-4 py-2 text-sm text-gray-800 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <svg class="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <img class="w-8 h-8 rounded-full object-cover" src="https://placehold.co/32x32/1a202c/ffffff?text=U" alt="User Profile">
+                        <span class="text-sm font-medium text-gray-700 hidden md:inline-block">John Doe</span>
+                    </div>
+                </div>
             </div>
-        </section>
+        </header>
 
-        <!-- Jenkins Project Card -->
-        <section class="bg-blue-800 bg-opacity-30 rounded-3xl p-8 md:p-12 card-shadow transform transition-transform duration-300 hover:scale-[1.02]">
-            <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Project 2: CI/CD Pipeline with Jenkins</h2>
-            <p class="text-base md:text-lg mb-6">
-                Engineered an automated Continuous Integration/Continuous Deployment (CI/CD) pipeline using Jenkins. The pipeline automates the build, test, and deployment process for a containerized application, significantly reducing manual effort and deployment time. Key features include Jenkinsfile for pipeline as code, integration with Git hooks, and automated notifications.
-            </p>
-            <div class="flex items-center">
-                <span class="text-2xl mr-2">🔗</span>
-                <a href="#" class="text-blue-200 hover:underline transition-colors duration-200">View Project Details</a>
+        <!-- Main Content Area -->
+        <div class="p-6 overflow-y-auto flex-1">
+            <!-- Dashboard Cards -->
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+                <!-- Card 1 -->
+                <div class="bg-white p-6 rounded-xl shadow-md border border-gray-200">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-500 font-medium">Total Users</p>
+                            <h2 class="mt-1 text-2xl font-bold text-gray-800">1,234</h2>
+                        </div>
+                        <div class="p-3 rounded-full bg-blue-100 text-blue-500">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 14h1m-1-4h1" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-white p-6 rounded-xl shadow-md border border-gray-200">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-500 font-medium">Total Revenue</p>
+                            <h2 class="mt-1 text-2xl font-bold text-gray-800">$56,789</h2>
+                        </div>
+                        <div class="p-3 rounded-full bg-green-100 text-green-500">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9v2m0 0v2m0-2h2m-2 0H7a2 2 0 01-2-2V7a2 2 0 012-2h4a2 2 0 012 2v4a2 2 0 01-2 2z" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-white p-6 rounded-xl shadow-md border border-gray-200">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-500 font-medium">New Orders</p>
+                            <h2 class="mt-1 text-2xl font-bold text-gray-800">456</h2>
+                        </div>
+                        <div class="p-3 rounded-full bg-yellow-100 text-yellow-500">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c1.1 0 2 .9 2 2v6c0 1.1-.9 2-2 2h-4c-1.1 0-2-.9-2-2v-6c0-1.1.9-2 2-2h4z" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="bg-white p-6 rounded-xl shadow-md border border-gray-200">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-500 font-medium">Support Tickets</p>
+                            <h2 class="mt-1 text-2xl font-bold text-gray-800">78</h2>
+                        </div>
+                        <div class="p-3 rounded-full bg-red-100 text-red-500">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v1a1 1 0 01-1-1v-1m0 0a1 1 0 011-1h1a1 1 0 011 1v1m-1-1v1a1 1 0 001 1h1a1 1 0 001-1v-1" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
             </div>
-        </section>
 
-        <!-- Kubernetes (K8s) Project Card -->
-        <section class="bg-blue-800 bg-opacity-30 rounded-3xl p-8 md:p-12 card-shadow transform transition-transform duration-300 hover:scale-[1.02]">
-            <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Project 3: Application Deployment on K8s</h2>
-            <p class="text-base md:text-lg mb-6">
-                Deployed and managed a microservices-based application on a Kubernetes (K8s) cluster. This project involved creating and configuring various Kubernetes objects like Deployments, Services, and Ingress to ensure high availability, scalability, and load balancing. The setup also included monitoring using tools like Prometheus and Grafana.
-            </p>
-            <div class="flex items-center">
-                <span class="text-2xl mr-2">🔗</span>
-                <a href="#" class="text-blue-200 hover:underline transition-colors duration-200">View Project Repository</a>
+            <!-- Recent Activity Table -->
+            <div class="mt-6 bg-white p-6 rounded-xl shadow-md border border-gray-200">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">Recent Activity</h3>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                    Action
+                                </th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                    User
+                                </th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                    Date
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                                    Created new user account
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                    Jane Smith
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                    2 hours ago
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                                    Updated product details
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                    John Doe
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                    5 hours ago
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                                    Resolved support ticket
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                    Emily White
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                    1 day ago
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
-        </section>
+        </div>
     </main>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sidebar = document.getElementById('sidebar');
+            const openSidebarBtn = document.getElementById('open-sidebar');
+            const closeSidebarBtn = document.getElementById('close-sidebar');
 
-    <!-- Footer Section -->
-    <footer class="text-center mt-12 text-blue-300 text-sm">
-        <p>&copy; 2024 Rounak. All rights reserved.</p>
-    </footer>
+            openSidebarBtn.addEventListener('click', () => {
+                sidebar.classList.add('open');
+            });
 
+            closeSidebarBtn.addEventListener('click', () => {
+                sidebar.classList.remove('open');
+            });
+        });
+    </script>
 </body>
 </html>
